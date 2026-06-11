@@ -1,0 +1,23 @@
+{
+  "name": "primera-entrega-backend",
+  "version": "1.0.0",
+  "description": "Primera entrega de Programacion Backend I: API de productos y carritos",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "backend",
+    "products",
+    "carts"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
