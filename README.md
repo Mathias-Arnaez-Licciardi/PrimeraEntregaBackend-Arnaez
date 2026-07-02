@@ -1,6 +1,6 @@
-# Primera Entrega - Programacion Backend I
+# Segunda Entrega - Programacion Backend I
 
-API desarrollada con Node.js y Express para gestionar productos y carritos de compra usando persistencia en archivos JSON.
+API desarrollada con Node.js y Express para gestionar productos y carritos de compra usando persistencia en archivos JSON. Esta segunda entrega agrega vistas con Handlebars y actualizacion en tiempo real con Socket.io.
 
 ## Como ejecutar el proyecto
 
@@ -21,6 +21,11 @@ El servidor queda escuchando en:
 ```text
 http://localhost:8080
 ```
+
+## Vistas
+
+- `GET /home`: muestra una lista con todos los productos cargados.
+- `GET /realtimeproducts`: muestra la misma lista de productos, pero actualizada con websockets. Desde esta vista se pueden crear y eliminar productos en tiempo real.
 
 ## Endpoints
 

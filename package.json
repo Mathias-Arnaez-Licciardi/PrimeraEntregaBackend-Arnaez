@@ -1,7 +1,7 @@
 {
-  "name": "primera-entrega-backend",
+  "name": "segunda-entrega-backend",
   "version": "1.0.0",
-  "description": "Primera entrega de Programacion Backend I: API de productos y carritos",
+  "description": "Segunda entrega de Programacion Backend I: API, Handlebars y Websockets",
   "main": "src/app.js",
   "type": "module",
   "scripts": {
@@ -13,11 +13,15 @@
     "express",
     "backend",
     "products",
-    "carts"
+    "carts",
+    "handlebars",
+    "websockets"
   ],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "express-handlebars": "^9.0.1",
+    "socket.io": "^4.8.3"
   }
 }

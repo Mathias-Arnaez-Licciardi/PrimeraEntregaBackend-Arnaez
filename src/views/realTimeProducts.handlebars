@@ -1,0 +1,63 @@
+<section class="real-time-layout">
+  <form id="productForm" class="product-form">
+    <h2>Agregar producto</h2>
+
+    <label>
+      Titulo
+      <input type="text" name="title" required>
+    </label>
+
+    <label>
+      Descripcion
+      <input type="text" name="description" required>
+    </label>
+
+    <label>
+      Codigo
+      <input type="text" name="code" required>
+    </label>
+
+    <label>
+      Precio
+      <input type="number" name="price" min="1" required>
+    </label>
+
+    <label>
+      Stock
+      <input type="number" name="stock" min="0" required>
+    </label>
+
+    <label>
+      Categoria
+      <input type="text" name="category" required>
+    </label>
+
+    <label>
+      Imagenes
+      <input type="text" name="thumbnails" placeholder="imagen1.jpg, imagen2.jpg">
+    </label>
+
+    <button type="submit">Crear producto</button>
+    <p id="formMessage" class="form-message"></p>
+  </form>
+
+  <div>
+    <h2>Lista en tiempo real</h2>
+    <div id="productsList" class="product-grid">
+      {{#each products}}
+        <article class="product-card">
+          <h3>{{this.title}}</h3>
+          <p>{{this.description}}</p>
+          <p><strong>Codigo:</strong> {{this.code}}</p>
+          <p><strong>Precio:</strong> ${{this.price}}</p>
+          <p><strong>Stock:</strong> {{this.stock}}</p>
+          <p><strong>Categoria:</strong> {{this.category}}</p>
+          <button class="delete-button" data-id="{{this.id}}">Eliminar</button>
+        </article>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realTimeProducts.js"></script>

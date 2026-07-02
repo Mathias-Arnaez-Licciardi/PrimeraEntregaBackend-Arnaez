@@ -31,6 +31,11 @@ router.get('/:pid', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const newProduct = await productManager.addProduct(req.body);
+    const io = req.app.get('socketio');
+    const products = await productManager.getProducts();
+
+    io.emit('products', products);
+
     res.status(201).json({ status: 'success', payload: newProduct });
   } catch (error) {
     res.status(400).json({ status: 'error', message: error.message });
@@ -46,6 +51,11 @@ router.put('/:pid', async (req, res) => {
       return res.status(404).json({ status: 'error', message: 'Producto no encontrado' });
     }
 
+    const io = req.app.get('socketio');
+    const products = await productManager.getProducts();
+
+    io.emit('products', products);
+
     res.json({ status: 'success', payload: updatedProduct });
   } catch (error) {
     res.status(400).json({ status: 'error', message: error.message });
@@ -60,6 +70,11 @@ router.delete('/:pid', async (req, res) => {
     if (!deletedProduct) {
       return res.status(404).json({ status: 'error', message: 'Producto no encontrado' });
     }
+
+    const io = req.app.get('socketio');
+    const products = await productManager.getProducts();
+
+    io.emit('products', products);
 
     res.json({ status: 'success', payload: deletedProduct });
   } catch (error) {
