@@ -2,12 +2,14 @@ import { Router } from 'express';
 import ProductManager from '../managers/ProductManager.js';
 
 const router = Router();
-const productManager = new ProductManager('./src/data/products.json');
+const productManager = new ProductManager();
 
 router.get('/', async (req, res) => {
   try {
-    const products = await productManager.getProducts();
-    res.json({ status: 'success', payload: products });
+    const baseUrl = `${req.protocol}://${req.get('host')}${req.baseUrl}`;
+    const result = await productManager.getProducts({ ...req.query, baseUrl });
+
+    res.json(result);
   } catch (error) {
     res.status(500).json({ status: 'error', message: error.message });
   }
@@ -15,8 +17,7 @@ router.get('/', async (req, res) => {
 
 router.get('/:pid', async (req, res) => {
   try {
-    const productId = Number(req.params.pid);
-    const product = await productManager.getProductById(productId);
+    const product = await productManager.getProductById(req.params.pid);
 
     if (!product) {
       return res.status(404).json({ status: 'error', message: 'Producto no encontrado' });
@@ -32,7 +33,7 @@ router.post('/', async (req, res) => {
   try {
     const newProduct = await productManager.addProduct(req.body);
     const io = req.app.get('socketio');
-    const products = await productManager.getProducts();
+    const products = await productManager.getAllProducts();
 
     io.emit('products', products);
 
@@ -44,15 +45,14 @@ router.post('/', async (req, res) => {
 
 router.put('/:pid', async (req, res) => {
   try {
-    const productId = Number(req.params.pid);
-    const updatedProduct = await productManager.updateProduct(productId, req.body);
+    const updatedProduct = await productManager.updateProduct(req.params.pid, req.body);
 
     if (!updatedProduct) {
       return res.status(404).json({ status: 'error', message: 'Producto no encontrado' });
     }
 
     const io = req.app.get('socketio');
-    const products = await productManager.getProducts();
+    const products = await productManager.getAllProducts();
 
     io.emit('products', products);
 
@@ -64,15 +64,14 @@ router.put('/:pid', async (req, res) => {
 
 router.delete('/:pid', async (req, res) => {
   try {
-    const productId = Number(req.params.pid);
-    const deletedProduct = await productManager.deleteProduct(productId);
+    const deletedProduct = await productManager.deleteProduct(req.params.pid);
 
     if (!deletedProduct) {
       return res.status(404).json({ status: 'error', message: 'Producto no encontrado' });
     }
 
     const io = req.app.get('socketio');
-    const products = await productManager.getProducts();
+    const products = await productManager.getAllProducts();
 
     io.emit('products', products);
 

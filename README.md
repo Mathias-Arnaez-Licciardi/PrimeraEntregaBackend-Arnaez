@@ -1,6 +1,6 @@
-# Segunda Entrega - Programacion Backend I
+# Entrega Final - Programacion Backend I
 
-API desarrollada con Node.js y Express para gestionar productos y carritos de compra usando persistencia en archivos JSON. Esta segunda entrega agrega vistas con Handlebars y actualizacion en tiempo real con Socket.io.
+API desarrollada con Node.js, Express, MongoDB, Mongoose, Handlebars y Socket.io para gestionar productos y carritos de compra.
 
 ## Como ejecutar el proyecto
 
@@ -10,7 +10,14 @@ API desarrollada con Node.js y Express para gestionar productos y carritos de co
 npm install
 ```
 
-2. Levantar el servidor:
+2. Crear un archivo `.env` tomando como base `.env.example`:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/ecommerce
+PORT=8080
+```
+
+3. Levantar el servidor:
 
 ```bash
 npm start
@@ -24,8 +31,11 @@ http://localhost:8080
 
 ## Vistas
 
-- `GET /home`: muestra una lista con todos los productos cargados.
-- `GET /realtimeproducts`: muestra la misma lista de productos, pero actualizada con websockets. Desde esta vista se pueden crear y eliminar productos en tiempo real.
+- `GET /products`: muestra una lista de productos con paginacion.
+- `GET /products/:pid`: muestra el detalle de un producto y permite agregarlo a un carrito.
+- `GET /carts/:cid`: muestra los productos de un carrito especifico.
+- `GET /home`: redirige a `/products`.
+- `GET /realtimeproducts`: permite crear y eliminar productos con websockets.
 
 ## Endpoints
 
@@ -37,11 +47,24 @@ Base URL:
 /api/products
 ```
 
-- `GET /api/products`: lista todos los productos.
+- `GET /api/products`: lista productos con paginacion, filtros y ordenamiento.
 - `GET /api/products/:pid`: busca un producto por id.
 - `POST /api/products`: crea un producto.
 - `PUT /api/products/:pid`: actualiza un producto sin modificar su id.
 - `DELETE /api/products/:pid`: elimina un producto.
+
+Query params disponibles en `GET /api/products`:
+
+- `limit`: cantidad de productos por pagina. Por defecto es `10`.
+- `page`: pagina solicitada. Por defecto es `1`.
+- `query`: categoria o disponibilidad. Ejemplos: `Perifericos`, `disponible`, `true`.
+- `sort`: orden por precio. Valores posibles: `asc` o `desc`.
+
+Ejemplo:
+
+```text
+/api/products?limit=5&page=1&query=Perifericos&sort=asc
+```
 
 Ejemplo de body para crear un producto:
 
@@ -67,14 +90,37 @@ Base URL:
 ```
 
 - `POST /api/carts`: crea un carrito nuevo.
-- `GET /api/carts/:cid`: lista los productos del carrito.
+- `GET /api/carts/:cid`: lista el carrito con sus productos completos usando populate.
 - `POST /api/carts/:cid/product/:pid`: agrega un producto al carrito. Si ya existe, aumenta la cantidad en 1.
+- `DELETE /api/carts/:cid/products/:pid`: elimina un producto especifico del carrito.
+- `PUT /api/carts/:cid`: reemplaza todos los productos del carrito por un nuevo arreglo.
+- `PUT /api/carts/:cid/products/:pid`: actualiza solo la cantidad de un producto del carrito.
+- `DELETE /api/carts/:cid`: elimina todos los productos del carrito.
+
+Ejemplo de body para actualizar todos los productos de un carrito:
+
+```json
+[
+  {
+    "product": "ID_DEL_PRODUCTO",
+    "quantity": 2
+  }
+]
+```
+
+Ejemplo de body para actualizar una cantidad:
+
+```json
+{
+  "quantity": 5
+}
+```
 
 ## Persistencia
 
-La informacion se guarda en archivos dentro de la carpeta `src/data`:
+La informacion se guarda en MongoDB. Los modelos principales estan en:
 
-- `products.json`
-- `carts.json`
+- `src/models/product.model.js`
+- `src/models/cart.model.js`
 
 La carpeta `node_modules` no debe subirse al repositorio.

@@ -47,8 +47,34 @@ body {
   align-items: start;
 }
 
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-heading h2,
+.section-heading p {
+  margin: 0;
+}
+
+.section-heading p {
+  margin-top: 6px;
+  color: #666;
+}
+
 .product-form,
-.product-card {
+.product-card,
+.product-detail {
   border: 1px solid #ddd;
   border-radius: 8px;
   background-color: white;
@@ -77,8 +103,35 @@ body {
   padding: 9px;
 }
 
+.filters-form {
+  display: grid;
+  grid-template-columns: 1fr 180px 120px auto;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 24px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+  padding: 18px;
+}
+
+.filters-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: bold;
+}
+
+.filters-form input,
+.filters-form select {
+  width: 100%;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  padding: 9px;
+}
+
 .product-form button,
-.delete-button {
+.delete-button,
+.filters-form button {
   border: 0;
   border-radius: 6px;
   padding: 10px 14px;
@@ -86,7 +139,8 @@ body {
   font-weight: bold;
 }
 
-.product-form button {
+.product-form button,
+.filters-form button {
   background-color: #2364aa;
   color: white;
 }
@@ -106,6 +160,37 @@ body {
   margin-top: 0;
 }
 
+.details-link,
+.secondary-link,
+.pagination a {
+  color: #2364aa;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.details-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.detail-list {
+  display: grid;
+  gap: 10px;
+  padding-left: 18px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.pagination span {
+  color: #999;
+}
+
 .empty-message,
 .form-message {
   color: #555;
@@ -113,7 +198,9 @@ body {
 
 @media (max-width: 760px) {
   .header,
-  .real-time-layout {
+  .real-time-layout,
+  .detail-layout,
+  .filters-form {
     grid-template-columns: 1fr;
   }
 

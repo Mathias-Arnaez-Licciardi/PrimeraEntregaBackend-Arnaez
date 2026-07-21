@@ -3,8 +3,8 @@ import CartManager from '../managers/CartManager.js';
 import ProductManager from '../managers/ProductManager.js';
 
 const router = Router();
-const cartManager = new CartManager('./src/data/carts.json');
-const productManager = new ProductManager('./src/data/products.json');
+const cartManager = new CartManager();
+const productManager = new ProductManager();
 
 router.post('/', async (req, res) => {
   try {
@@ -17,14 +17,13 @@ router.post('/', async (req, res) => {
 
 router.get('/:cid', async (req, res) => {
   try {
-    const cartId = Number(req.params.cid);
-    const cart = await cartManager.getCartById(cartId);
+    const cart = await cartManager.getCartById(req.params.cid);
 
     if (!cart) {
       return res.status(404).json({ status: 'error', message: 'Carrito no encontrado' });
     }
 
-    res.json({ status: 'success', payload: cart.products });
+    res.json({ status: 'success', payload: cart });
   } catch (error) {
     res.status(500).json({ status: 'error', message: error.message });
   }
@@ -32,15 +31,74 @@ router.get('/:cid', async (req, res) => {
 
 router.post('/:cid/product/:pid', async (req, res) => {
   try {
-    const cartId = Number(req.params.cid);
-    const productId = Number(req.params.pid);
-    const product = await productManager.getProductById(productId);
+    const product = await productManager.getProductById(req.params.pid);
 
     if (!product) {
       return res.status(404).json({ status: 'error', message: 'Producto no encontrado' });
     }
 
-    const updatedCart = await cartManager.addProductToCart(cartId, productId);
+    const updatedCart = await cartManager.addProductToCart(req.params.cid, req.params.pid);
+
+    if (!updatedCart) {
+      return res.status(404).json({ status: 'error', message: 'Carrito no encontrado' });
+    }
+
+    res.json({ status: 'success', payload: updatedCart });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: error.message });
+  }
+});
+
+router.delete('/:cid/products/:pid', async (req, res) => {
+  try {
+    const updatedCart = await cartManager.deleteProductFromCart(req.params.cid, req.params.pid);
+
+    if (!updatedCart) {
+      return res.status(404).json({ status: 'error', message: 'Carrito o producto no encontrado' });
+    }
+
+    res.json({ status: 'success', payload: updatedCart });
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: error.message });
+  }
+});
+
+router.put('/:cid', async (req, res) => {
+  try {
+    const products = Array.isArray(req.body) ? req.body : req.body.products;
+    const updatedCart = await cartManager.updateCartProducts(req.params.cid, products);
+
+    if (!updatedCart) {
+      return res.status(404).json({ status: 'error', message: 'Carrito no encontrado' });
+    }
+
+    res.json({ status: 'success', payload: updatedCart });
+  } catch (error) {
+    res.status(400).json({ status: 'error', message: error.message });
+  }
+});
+
+router.put('/:cid/products/:pid', async (req, res) => {
+  try {
+    const updatedCart = await cartManager.updateProductQuantity(
+      req.params.cid,
+      req.params.pid,
+      req.body.quantity
+    );
+
+    if (!updatedCart) {
+      return res.status(404).json({ status: 'error', message: 'Carrito o producto no encontrado' });
+    }
+
+    res.json({ status: 'success', payload: updatedCart });
+  } catch (error) {
+    res.status(400).json({ status: 'error', message: error.message });
+  }
+});
+
+router.delete('/:cid', async (req, res) => {
+  try {
+    const updatedCart = await cartManager.clearCart(req.params.cid);
 
     if (!updatedCart) {
       return res.status(404).json({ status: 'error', message: 'Carrito no encontrado' });

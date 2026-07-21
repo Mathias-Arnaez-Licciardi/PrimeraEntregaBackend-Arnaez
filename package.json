@@ -1,7 +1,7 @@
 {
-  "name": "segunda-entrega-backend",
+  "name": "entrega-final-backend",
   "version": "1.0.0",
-  "description": "Segunda entrega de Programacion Backend I: API, Handlebars y Websockets",
+  "description": "Entrega final de Programacion Backend I con MongoDB, Express, Handlebars y Websockets",
   "main": "src/app.js",
   "type": "module",
   "scripts": {
@@ -15,13 +15,17 @@
     "products",
     "carts",
     "handlebars",
-    "websockets"
+    "websockets",
+    "mongodb",
+    "mongoose"
   ],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "dotenv": "^17.4.2",
     "express": "^5.1.0",
     "express-handlebars": "^9.0.1",
+    "mongoose": "^9.8.0",
     "socket.io": "^4.8.3"
   }
 }

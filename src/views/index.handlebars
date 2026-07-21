@@ -1,0 +1,65 @@
+<section>
+  <div class="section-heading">
+    <div>
+      <h2>Catalogo de productos</h2>
+      <p>Pagina {{pagination.page}} de {{pagination.totalPages}}</p>
+    </div>
+    <a class="secondary-link" href="/realtimeproducts">Administrar en tiempo real</a>
+  </div>
+
+  <form class="filters-form" method="GET" action="/products">
+    <label>
+      Filtro
+      <input type="text" name="query" value="{{query}}" placeholder="Categoria o disponible">
+    </label>
+
+    <label>
+      Orden
+      <select name="sort">
+        <option value="">Sin ordenar</option>
+        <option value="asc">Precio ascendente</option>
+        <option value="desc">Precio descendente</option>
+      </select>
+    </label>
+
+    <label>
+      Limite
+      <input type="number" name="limit" value="{{limit}}" min="1">
+    </label>
+
+    <button type="submit">Buscar</button>
+  </form>
+
+  {{#if products.length}}
+    <div class="product-grid">
+      {{#each products}}
+        <article class="product-card">
+          <h3>{{this.title}}</h3>
+          <p>{{this.description}}</p>
+          <p><strong>Precio:</strong> ${{this.price}}</p>
+          <p><strong>Stock:</strong> {{this.stock}}</p>
+          <p><strong>Categoria:</strong> {{this.category}}</p>
+          <a class="details-link" href="/products/{{this.id}}">Ver detalle</a>
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <p class="empty-message">No se encontraron productos.</p>
+  {{/if}}
+
+  <div class="pagination">
+    {{#if pagination.hasPrevPage}}
+      <a href="{{pagination.prevLink}}">Pagina anterior</a>
+    {{else}}
+      <span>Pagina anterior</span>
+    {{/if}}
+
+    <strong>{{pagination.page}}</strong>
+
+    {{#if pagination.hasNextPage}}
+      <a href="{{pagination.nextLink}}">Pagina siguiente</a>
+    {{else}}
+      <span>Pagina siguiente</span>
+    {{/if}}
+  </div>
+</section>
